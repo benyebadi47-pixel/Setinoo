@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ستینو - آدمک واقعی</title>
+<style>
+  body {
+    font-family: sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    background: #f0f0f0;
+  }
+  h1 { margin-bottom: 20px; }
+  svg { width: 250px; height: 500px; margin-bottom: 20px; }
+  .color-picker { margin: 10px 0; }
+  label { margin-right: 10px; }
+  input[type=color] {
+    width: 40px; height: 40px; border: none; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<h1>ستینو - آدمک واقعی</h1>
+
+<svg viewBox="0 0 200 400">
+  <!-- سر -->
+  <circle id="head" cx="100" cy="50" r="30" fill="#F5CBA7" stroke="#000" stroke-width="1"/>
+  <!-- بالاتنه -->
+  <rect id="shirt" x="60" y="80" width="80" height="120" rx="10" ry="10" fill="#d9d9d9" stroke="#000" stroke-width="1"/>
+  <!-- پایین‌تنه -->
+  <rect id="pants" x="60" y="200" width="80" height="120" rx="10" ry="10" fill="#555555" stroke="#000" stroke-width="1"/>
+  <!-- کفش -->
+  <rect id="shoes1" x="60" y="320" width="35" height="20" rx="5" ry="5" fill="#333333" stroke="#000" stroke-width="1"/>
+  <rect id="shoes2" x="105" y="320" width="35" height="20" rx="5" ry="5" fill="#333333" stroke="#000" stroke-width="1"/>
+  <!-- کلاه -->
+  <ellipse id="hat" cx="100" cy="30" rx="35" ry="15" fill="#AA0000" stroke="#000" stroke-width="1"/>
+</svg>
+
+<div class="color-picker">
+  <label>رنگ تیشرت:</label>
+  <input type="color" id="shirtColor" value="#d9d9d9">
+</div>
+<div class="color-picker">
+  <label>رنگ شلوار:</label>
+  <input type="color" id="pantsColor" value="#555555">
+</div>
+<div class="color-picker">
+  <label>رنگ کفش:</label>
+  <input type="color" id="shoesColor" value="#333333">
+</div>
+<div class="color-picker">
+  <label>رنگ کلاه:</label>
+  <input type="color" id="hatColor" value="#AA0000">
+</div>
+
+<script>
+  document.getElementById('shirtColor').addEventListener('input', e => {
+    document.getElementById('shirt').setAttribute('fill', e.target.value);
+  });
+  document.getElementById('pantsColor').addEventListener('input', e => {
+    document.getElementById('pants').setAttribute('fill', e.target.value);
+  });
+  document.getElementById('shoesColor').addEventListener('input', e => {
+    document.getElementById('shoes1').setAttribute('fill', e.target.value);
+    document.getElementById('shoes2').setAttribute('fill', e.target.value);
+  });
+  document.getElementById('hatColor').addEventListener('input', e => {
+    document.getElementById('hat').setAttribute('fill', e.target.value);
+  });
+</script>
+
+</body>
+</html>
